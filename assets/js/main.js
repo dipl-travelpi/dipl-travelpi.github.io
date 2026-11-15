@@ -177,9 +177,6 @@
   bar.setAttribute('aria-valuemax', total);
   bar.style.setProperty('--done', (done / total * 100) + '%');
   bar.style.setProperty('--active', (active / total * 100) + '%');
-  // Linie der Zeitleiste bis zum aktuellen Meilenstein füllen
-  var lineTo = done + active > 0 ? (done + active - 0.5) / total : 0;
-  document.querySelector('.milestones').style.setProperty('--line', (lineTo * 100) + '%');
 
   var next = items.filter(function (li) { return li.dataset.status !== 'done'; })[0];
   var nextBox = summary.querySelector('.ms-next');

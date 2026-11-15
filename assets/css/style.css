@@ -376,18 +376,23 @@ strong { font-weight: 650; }
 .ms-legend [data-status="done"]::before, .milestones [data-status="done"]::before { background: var(--accent); }
 .ms-legend [data-status="open"]::before, .milestones [data-status="open"]::before { border-color: var(--border-strong); }
 
-.milestones { list-style: none; margin: 0; padding: 0; position: relative; isolation: isolate; }
-.milestones::after {
-  content: ""; position: absolute; left: 6px; top: 22px; bottom: 22px; width: 2px;
-  background: linear-gradient(var(--accent) 0 var(--line, 10%), var(--border) var(--line, 10%));
-  z-index: -1;
-}
+.milestones { list-style: none; margin: 0; padding: 0; }
+/* Each row draws its own piece of the line: the upper half leads into its dot,
+   the lower half leads to the next dot. The dot sits in the vertical middle of the row,
+   so the pieces always meet at the dots, however tall a row is. */
 .milestones li {
+  --line-top: var(--border); --line-bottom: var(--border);
   display: grid; grid-template-columns: 12px 108px minmax(0, 1fr) auto; align-items: center; gap: 22px;
   padding: 16px 0;
   border-bottom: 1px solid var(--border);
+  background: linear-gradient(var(--line-top) 0 50%, var(--line-bottom) 50% 100%) 5px 0 / 2px 100% no-repeat;
+  background-origin: border-box;
 }
-.milestones li:last-child { border-bottom: 0; }
+/* Filled up to the last reached or active dot */
+.milestones [data-status="done"], .milestones [data-status="active"] { --line-top: var(--accent); }
+.milestones [data-status="done"]:has(+ [data-status="done"], + [data-status="active"]) { --line-bottom: var(--accent); }
+.milestones li:first-child { --line-top: transparent; }
+.milestones li:last-child { --line-bottom: transparent; border-bottom: 0; }
 .milestones li::before { position: relative; z-index: 1; }
 .milestones [data-status="active"]::before { box-shadow: 0 0 0 5px var(--accent-soft); animation: pulse 2s ease-in-out infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 9px transparent; } }
