@@ -199,7 +199,7 @@
             <li class="reveal" data-status="done"><time datetime="2026-10-03">03.10.2026</time><span class="ms-title">Basis-Infrastruktur und Systemarchitektur etabliert</span></li>
             <li class="reveal" data-status="done"><time datetime="2026-11-13">13.11.2026</time><span class="ms-title">Erster funktionsfähiger Prototyp erstellt</span></li>
             <li class="reveal" data-status="active"><time datetime="2026-12-06">06.12.2026</time><span class="ms-title">Erweiterte Netzwerk- und Routinglogik implementiert</span></li>
-            <li class="reveal" data-status="open"><time datetime="2026-12-20">20.12.2026</time><span class="ms-title">Sicherheits- und Schutzmechanismen vollständig integriert</span></li>
+            <li class="reveal" data-status="active"><time datetime="2026-12-20">20.12.2026</time><span class="ms-title">Sicherheits- und Schutzmechanismen vollständig integriert</span></li>
             <li class="reveal" data-status="open"><time datetime="2027-01-03">03.01.2027</time><span class="ms-title">Weboberfläche und Konfigurationsmanagement fertiggestellt</span></li>
             <li class="reveal" data-status="open"><time datetime="2027-01-31">31.01.2027</time><span class="ms-title">Systemintegration und Plattform-Tests abgeschlossen</span></li>
             <li class="reveal" data-status="open"><time datetime="2027-02-07">07.02.2027</time><span class="ms-title">Finale Version der Applikation einsatzbereit</span></li>
@@ -220,6 +220,14 @@
 
         <!-- Neuer Eintrag: ein <li> kopieren und oben einfügen. -->
         <ol class="log">
+          <li class="reveal">
+            <time datetime="2026-12-26">26.12.2026</time>
+            <div><span class="tag">Entwicklung</span><h3>Tunnel und Kill-Switch gebaut</h3><p>Geräte im eigenen WLAN kommen nur noch durch den verschlüsselten Tunnel ins Internet. Bricht er ab, wird ihr Verkehr sofort gesperrt. Auch die WLAN-Verwaltung ist gebaut: Netze suchen, verbinden und speichern. Getestet ist beides bisher in einer simulierten Umgebung, der Test am Raspberry Pi folgt.</p></div>
+          </li>
+          <li class="reveal">
+            <time datetime="2026-12-22">22.12.2026</time>
+            <div><span class="tag">Entwicklung</span><h3>Dashboard kann Befehle geben</h3><p>Das Dashboard zeigt nicht mehr nur den Zustand an: Sein Backend kann nun auch Befehle an den Systemdienst weitergeben, etwa zum Verbinden mit einem WLAN. Vorerst läuft das im Simulationsmodus, die passenden Seiten folgen.</p></div>
+          </li>
           <li class="reveal">
             <time datetime="2026-11-28">28.11.2026</time>
             <div><span class="tag tag-ms">Meilenstein</span><h3>Meilenstein 2 erreicht: erster Prototyp</h3><p>Ein Handy verbindet sich mit dem WLAN von TravelPi und surft über das fremde WLAN. Das Dashboard zeigt den Zustand des eigenen WLANs und der Internetquelle live an.</p></div>
@@ -305,7 +313,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <p><strong>TravelPi</strong> · Diplomarbeit 2026/27 · TGM – Die Schule der Technik, Wien</p>
-      <p>Stand: <time datetime="2026-12-01">01.12.2026</time> · <a href="#top">Nach oben ↑</a></p>
+      <p>Stand: <time datetime="2026-12-26">26.12.2026</time> · <a href="#top">Nach oben ↑</a></p>
     </div>
   </footer>
 </body>
